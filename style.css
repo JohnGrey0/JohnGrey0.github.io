@@ -1,15 +1,116 @@
 :root {
-  --bg: #fff8ee;
-  --paper: #fffdf9;
-  --ink: #462932;
-  --muted: #765660;
-  --sun: #ffd57e;
-  --sun-soft: #fff2cc;
-  --berry: #b83b6b;
-  --berry-soft: #fce8f0;
-  --border: #ecd9c8;
-  --shadow: 0 8px 24px rgba(74, 42, 50, 0.08);
+  color-scheme: light dark;
+
+  --bg-light: #fff8ee;
+  --bg-dark: #141218;
+  --bg-grad-a-light: #fff1dc;
+  --bg-grad-a-dark: #211a26;
+  --bg-grad-b-light: #fff5f8;
+  --bg-grad-b-dark: #11151c;
+
+  --paper-light: #fffdf9;
+  --paper-dark: #1d1a24;
+  --surface-light: #faf1e4;
+  --surface-dark: #262230;
+
+  --ink-light: #3d242c;
+  --ink-dark: #f6efe8;
+  --muted-light: #6e525c;
+  --muted-dark: #c0b1ba;
+
+  --sun-light: #ffd57e;
+  --sun-dark: #e6b44c;
+  --sun-border-light: #ebb648;
+  --sun-border-dark: #c4932f;
+  --sun-ink-light: #3d242c;
+  --sun-ink-dark: #1e1406;
+  --sun-soft-light: #fff2cc;
+  --sun-soft-dark: #382c16;
+  --sun-pill-ink-light: #7c4d00;
+  --sun-pill-ink-dark: #f7cf73;
+
+  --berry-light: #b83b6b;
+  --berry-dark: #f082ac;
+  --berry-soft-light: #fce8f0;
+  --berry-soft-dark: #3b1d2b;
+
+  --mint-soft-light: #e4f7ed;
+  --mint-soft-dark: #153124;
+  --mint-ink-light: #16653c;
+  --mint-ink-dark: #6ee7a8;
+
+  --border-light: #ecd9c8;
+  --border-dark: #342d40;
+  --shadow-light: 0 8px 24px rgba(74, 42, 50, 0.08);
+  --shadow-dark: 0 10px 28px rgba(0, 0, 0, 0.35);
+
+  /* Fallbacks for browsers without light-dark() */
+  --bg: var(--bg-light);
+  --bg-grad-a: var(--bg-grad-a-light);
+  --bg-grad-b: var(--bg-grad-b-light);
+  --paper: var(--paper-light);
+  --surface: var(--surface-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --sun: var(--sun-light);
+  --sun-border: var(--sun-border-light);
+  --sun-ink: var(--sun-ink-light);
+  --sun-soft: var(--sun-soft-light);
+  --sun-pill-ink: var(--sun-pill-ink-light);
+  --berry: var(--berry-light);
+  --berry-soft: var(--berry-soft-light);
+  --mint-soft: var(--mint-soft-light);
+  --mint-ink: var(--mint-ink-light);
+  --border: var(--border-light);
+  --shadow: var(--shadow-light);
   --radius: 20px;
+
+  accent-color: var(--berry);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --bg-grad-a: var(--bg-grad-a-dark);
+    --bg-grad-b: var(--bg-grad-b-dark);
+    --paper: var(--paper-dark);
+    --surface: var(--surface-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --sun: var(--sun-dark);
+    --sun-border: var(--sun-border-dark);
+    --sun-ink: var(--sun-ink-dark);
+    --sun-soft: var(--sun-soft-dark);
+    --sun-pill-ink: var(--sun-pill-ink-dark);
+    --berry: var(--berry-dark);
+    --berry-soft: var(--berry-soft-dark);
+    --mint-soft: var(--mint-soft-dark);
+    --mint-ink: var(--mint-ink-dark);
+    --border: var(--border-dark);
+    --shadow: var(--shadow-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --bg-grad-a: light-dark(var(--bg-grad-a-light), var(--bg-grad-a-dark));
+    --bg-grad-b: light-dark(var(--bg-grad-b-light), var(--bg-grad-b-dark));
+    --paper: light-dark(var(--paper-light), var(--paper-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --sun: light-dark(var(--sun-light), var(--sun-dark));
+    --sun-border: light-dark(var(--sun-border-light), var(--sun-border-dark));
+    --sun-ink: light-dark(var(--sun-ink-light), var(--sun-ink-dark));
+    --sun-soft: light-dark(var(--sun-soft-light), var(--sun-soft-dark));
+    --sun-pill-ink: light-dark(var(--sun-pill-ink-light), var(--sun-pill-ink-dark));
+    --berry: light-dark(var(--berry-light), var(--berry-dark));
+    --berry-soft: light-dark(var(--berry-soft-light), var(--berry-soft-dark));
+    --mint-soft: light-dark(var(--mint-soft-light), var(--mint-soft-dark));
+    --mint-ink: light-dark(var(--mint-ink-light), var(--mint-ink-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+  }
 }
 
 * {
@@ -19,7 +120,8 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: radial-gradient(circle at top right, #fff1dc 0%, var(--bg) 55%, #fff5f8 100%);
+  min-height: 100%;
+  background: radial-gradient(circle at top right, var(--bg-grad-a) 0%, var(--bg) 55%, var(--bg-grad-b) 100%);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.65;
@@ -36,10 +138,18 @@ a:hover {
   text-decoration: underline;
 }
 
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--berry);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
 .wrap {
-  max-width: 920px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 32px 20px 64px;
+  padding: 28px 20px 64px;
 }
 
 header.site-head {
@@ -48,12 +158,12 @@ header.site-head {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 18px 24px;
+  padding: 16px 24px;
   background: var(--paper);
   border: 2px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .brand {
@@ -76,7 +186,7 @@ nav {
 nav a {
   padding: 7px 14px;
   border-radius: 999px;
-  background: var(--bg);
+  background: var(--surface);
   border: 1.5px solid var(--border);
   color: var(--ink);
   font-size: 0.94rem;
@@ -85,7 +195,7 @@ nav a {
 nav a.active {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fffdf9;
+  color: var(--paper);
 }
 
 .hero {
@@ -93,7 +203,7 @@ nav a.active {
   border: 2px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 32px 28px;
+  padding: 30px 28px;
   margin-bottom: 24px;
 }
 
@@ -106,13 +216,22 @@ nav a.active {
 .hero p {
   margin: 0;
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: 1.04rem;
+  max-width: 72ch;
+}
+
+.section-title {
+  margin: 28px 0 14px;
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
   margin-bottom: 24px;
 }
 
@@ -121,7 +240,32 @@ nav a.active {
   border: 2px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 24px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.app-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border);
+  object-fit: cover;
+  display: block;
+}
+
+.card-head-text h2 {
+  margin: 4px 0 0;
+  font-size: 1.22rem;
+  line-height: 1.2;
 }
 
 .card h2 {
@@ -131,30 +275,37 @@ nav a.active {
 
 .card h3 {
   margin: 22px 0 8px;
-  font-size: 1.1rem;
+  font-size: 1.08rem;
 }
 
 .card p, .card li {
   color: var(--muted);
 }
 
+.card p {
+  margin: 0 0 12px;
+}
+
 .card ul {
   padding-left: 20px;
-  margin: 8px 0 14px;
+  margin: 8px 0 16px;
+}
+
+.card li {
+  margin-bottom: 6px;
 }
 
 .pill {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  padding: 4px 11px;
+  padding: 3px 10px;
   border-radius: 999px;
-  margin-bottom: 10px;
 }
 
 .pill-sun {
   background: var(--sun-soft);
-  color: #7c4d00;
+  color: var(--sun-pill-ink);
 }
 
 .pill-berry {
@@ -162,33 +313,145 @@ nav a.active {
   color: var(--berry);
 }
 
+.pill-mint {
+  background: var(--mint-soft);
+  color: var(--mint-ink);
+}
+
 .btn-row {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: auto;
+  padding-top: 8px;
 }
 
 .btn {
   display: inline-block;
-  padding: 9px 16px;
+  padding: 8px 15px;
   border-radius: 999px;
   background: var(--sun);
-  color: var(--ink);
+  color: var(--sun-ink);
   font-weight: 700;
-  border: 2px solid #f0bc52;
-  font-size: 0.94rem;
+  border: 2px solid var(--sun-border);
+  font-size: 0.9rem;
+}
+
+.btn:hover {
+  text-decoration: none;
+  filter: brightness(0.97);
 }
 
 .btn-secondary {
-  background: var(--bg);
+  background: var(--surface);
+  color: var(--ink);
   border-color: var(--border);
 }
 
 .meta {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--muted);
   margin-bottom: 18px;
+}
+
+/* Accessible FAQ disclosure accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.faq-list details {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 0 18px;
+}
+
+.faq-list summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::before {
+  content: "";
+  inline-size: 0.65em;
+  block-size: 0.65em;
+  flex-shrink: 0;
+  border-inline-end: 2.5px solid var(--berry);
+  border-block-end: 2.5px solid var(--berry);
+  transform: rotate(-45deg);
+}
+
+.faq-list details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-list summary::before {
+    transition: transform 0.18s ease;
+  }
+}
+
+.faq-list details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-list details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-list details::details-content {
+    transition: block-size 0.22s ease, content-visibility 0.22s ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.faq-body {
+  padding: 0 0 16px 22px;
+  color: var(--muted);
+}
+
+.faq-body p:last-child {
+  margin-bottom: 0;
+}
+
+.toc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+
+.toc-chips a {
+  font-size: 0.86rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+}
+
+code {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.88em;
 }
 
 footer {
